@@ -1,0 +1,14 @@
+{
+  "qualified": {
+    "name": "Dana Reyes",
+    "email": "dana.reyes@northwind-logistics.com",
+    "company": "Northwind Logistics",
+    "use_case": "We need to automate carrier dispatch and route optimization across 400 trucks; evaluating platforms this quarter with budget approved."
+  },
+  "nurture": {
+    "name": "Sam Lee",
+    "email": "sam.lee92@gmail.com",
+    "company": "Sam's Side Project",
+    "use_case": "just looking around"
+  }
+}

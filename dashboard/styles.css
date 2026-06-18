@@ -1,0 +1,127 @@
+:root{
+  --paper:#EDE7D8; --paper-2:#E5DECB; --paper-3:#DBD3BD;
+  --ink:#1A1F1F; --ink-dim:#5A6464; --ink-faint:#8A8E84;
+  --rule:#C8C0AA; --signal:#C66B1E; --teal:#2D7A72; --green:#5A8856;
+  --red:#B4452F;
+  --font-display:'Fraunces',Georgia,serif;
+  --font-body:'Inter',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--font-body); font-size:14px; line-height:1.5;
+  padding:28px 32px 60px;
+}
+
+header{
+  display:flex; align-items:baseline; gap:16px;
+  border-bottom:1px solid var(--rule); padding-bottom:14px; margin-bottom:24px;
+}
+header h1{font-family:var(--font-display); font-weight:600; font-size:26px; letter-spacing:-.5px}
+header .sub{color:var(--ink-dim); font-size:13px}
+header .spec{margin-left:auto; font-family:var(--font-mono); font-size:11px; color:var(--ink-faint)}
+
+.grid{display:grid; grid-template-columns:260px 1fr; gap:28px; align-items:start}
+
+/* ---- roster ---- */
+.roster h2,.col h2{
+  font-family:var(--font-mono); font-size:11px; text-transform:uppercase;
+  letter-spacing:1.5px; color:var(--ink-faint); margin-bottom:12px;
+}
+.agent-card{
+  border:1px solid var(--rule); border-radius:8px; background:var(--paper-2);
+  padding:12px 14px; margin-bottom:10px;
+}
+.agent-card .top{display:flex; align-items:center; gap:8px}
+.agent-card .name{font-weight:600; font-size:14px}
+.agent-card .dot{width:8px; height:8px; border-radius:50%; background:var(--ink-faint); margin-left:auto}
+.agent-card .dot.up{background:var(--green)}
+.agent-card .dot.down{background:var(--red)}
+.agent-card .role{
+  font-family:var(--font-mono); font-size:10px; text-transform:uppercase;
+  letter-spacing:1px; color:var(--signal); margin-top:4px;
+}
+.agent-card .skills{color:var(--ink-dim); font-size:12px; margin-top:6px}
+
+/* ---- lead input ---- */
+.panel{
+  border:1px solid var(--rule); border-radius:10px; background:var(--paper-2);
+  padding:18px 20px; margin-bottom:22px;
+}
+.panel.lead{display:grid; grid-template-columns:1fr 1fr; gap:12px 16px}
+.panel.lead .full{grid-column:1/-1}
+.field label{display:block; font-family:var(--font-mono); font-size:10px;
+  text-transform:uppercase; letter-spacing:1px; color:var(--ink-faint); margin-bottom:4px}
+.field input,.field textarea{
+  width:100%; background:var(--paper); border:1px solid var(--rule); border-radius:6px;
+  padding:8px 10px; font-family:var(--font-body); font-size:13px; color:var(--ink);
+}
+.field textarea{resize:vertical; min-height:54px}
+.lead .actions{grid-column:1/-1; display:flex; gap:10px; align-items:center; margin-top:4px}
+button{
+  font-family:var(--font-body); font-size:13px; font-weight:600; cursor:pointer;
+  border:1px solid var(--rule); border-radius:6px; padding:8px 16px;
+  background:var(--paper-3); color:var(--ink);
+}
+button.primary{background:var(--signal); border-color:var(--signal); color:#fff}
+button.primary:disabled{opacity:.5; cursor:default}
+button.ghost{background:transparent}
+.actions .spacer{margin-left:auto; font-family:var(--font-mono); font-size:11px; color:var(--ink-dim)}
+
+/* ---- metrics strip ---- */
+.metrics{display:flex; gap:30px; padding:16px 20px; margin-bottom:22px;
+  border:1px solid var(--rule); border-radius:10px; background:var(--paper-2)}
+.metric .v{font-family:var(--font-display); font-size:26px; font-weight:600; line-height:1}
+.metric .k{font-family:var(--font-mono); font-size:10px; text-transform:uppercase;
+  letter-spacing:1px; color:var(--ink-faint); margin-top:4px}
+
+/* ---- flow timeline ---- */
+.hop{
+  display:grid; grid-template-columns:30px 1fr auto; gap:12px; align-items:center;
+  padding:10px 14px; border:1px solid var(--rule); border-radius:8px;
+  background:var(--paper-2); margin-bottom:8px;
+}
+.hop .seq{font-family:var(--font-mono); font-size:12px; color:var(--ink-faint)}
+.hop .body .route{font-family:var(--font-mono); font-size:13px}
+.hop .body .summary{color:var(--ink-dim); font-size:12px; margin-top:2px}
+.hop .lat{font-family:var(--font-mono); font-size:12px; color:var(--ink-faint)}
+.hop.a2a{border-left:3px solid var(--signal)}
+.hop.a2a .route{color:var(--signal)}
+.hop.mcp{border-left:3px solid var(--teal)}
+.hop.mcp .route{color:var(--teal)}
+
+/* ---- fork ---- */
+.fork{display:flex; gap:14px; margin:14px 0}
+.branch{flex:1; border:1px dashed var(--rule); border-radius:10px; padding:14px 16px;
+  background:var(--paper-2); position:relative}
+.branch .glyph{font-family:var(--font-display); font-size:18px; font-weight:600}
+.branch .label{font-family:var(--font-mono); font-size:11px; text-transform:uppercase;
+  letter-spacing:1px; margin-top:6px}
+.branch.taken{border-style:solid; border-color:var(--signal); border-width:2px}
+.branch.taken.nurture{border-color:var(--teal)}
+.branch.skipped{opacity:.45}
+.branch.skipped .note{font-family:var(--font-mono); font-size:11px; color:var(--ink-faint); margin-top:6px}
+
+/* ---- decision panel ---- */
+.verdict{display:flex; align-items:center; gap:16px; margin-bottom:14px}
+.badge{font-family:var(--font-mono); font-weight:700; font-size:14px; letter-spacing:1.5px;
+  padding:8px 16px; border-radius:6px; color:#fff; text-transform:uppercase}
+.badge.qualified{background:var(--signal)}
+.badge.nurture{background:var(--teal)}
+.scorebar{flex:1}
+.scorebar .track{height:10px; background:var(--paper-3); border-radius:5px; overflow:hidden; position:relative}
+.scorebar .fill{height:100%; background:var(--signal)}
+.scorebar.nurture .fill{background:var(--teal)}
+.scorebar .thresh{position:absolute; top:-3px; bottom:-3px; width:2px; background:var(--ink)}
+.scorebar .nums{font-family:var(--font-mono); font-size:11px; color:var(--ink-dim); margin-top:5px}
+.rationale{font-family:var(--font-display); font-style:italic; font-size:16px;
+  color:var(--ink); margin:12px 0; line-height:1.45}
+.result-detail{font-family:var(--font-mono); font-size:12px; color:var(--ink-dim);
+  background:var(--paper); border:1px solid var(--rule); border-radius:8px; padding:12px 14px;
+  white-space:pre-wrap}
+
+.muted{color:var(--ink-faint); font-style:italic}
+.hidden{display:none}

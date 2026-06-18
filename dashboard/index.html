@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A2A Lead → Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Lead&nbsp;→&nbsp;Demo</h1>
+    <span class="sub">four independent agents qualify an inbound lead over A2A</span>
+    <span class="spec">A2A · HTTP+JSON binding · conditional branch</span>
+  </header>
+
+  <div class="grid">
+    <!-- LEFT: roster -->
+    <aside class="roster">
+      <h2>Agent Roster</h2>
+      <div id="roster"></div>
+    </aside>
+
+    <!-- RIGHT: main column -->
+    <main class="col">
+      <h2>Inbound Lead</h2>
+      <section class="panel lead">
+        <div class="field"><label>Name</label><input id="f-name" /></div>
+        <div class="field"><label>Email</label><input id="f-email" /></div>
+        <div class="field"><label>Company</label><input id="f-company" /></div>
+        <div class="field"><label>&nbsp;</label><input id="f-spacer" disabled style="visibility:hidden" /></div>
+        <div class="field full"><label>Use case</label><textarea id="f-usecase"></textarea></div>
+        <div class="actions">
+          <button class="primary" id="run">Run pipeline</button>
+          <button class="ghost" id="ex-q">Load qualified example</button>
+          <button class="ghost" id="ex-n">Load nurture example</button>
+          <span class="spacer" id="status"></span>
+        </div>
+      </section>
+
+      <div id="results" class="hidden">
+        <h2>Coordination Metrics</h2>
+        <section class="metrics" id="metrics"></section>
+
+        <h2>Live Flow</h2>
+        <section id="flow"></section>
+        <div id="fork" class="fork hidden"></div>
+
+        <h2>Decision</h2>
+        <section class="panel" id="decision"></section>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
